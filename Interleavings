@@ -1,0 +1,102 @@
+/*
+
+Interleavings bookmark_borderGiven 2 strings A and B, print all the interleavings of the 2 strings. An interleaved string of given two strings preserves the order of characters in individual strings and uses all the characters of both the strings. For simplicity, you can assume that the strings have unique characters.
+
+Input Format
+The first line of input contains T - the number of test cases. It's followed by T lines, each containing 2 space-separated strings A and B.
+
+Output Format
+For each test case, print the test case number, followed by the interleavings of the 2 strings in a sorted order, separated by a new line.
+
+Constraints
+1 <= T <= 100
+'a' <= A[i], B[i] <= 'z'
+1 <= len(A), len(B) <= 10
+
+Example
+Input
+2
+nkb gl
+bn zh
+
+Output
+Case #1:
+glnkb
+gnkbl
+gnklb
+gnlkb
+ngkbl
+ngklb
+nglkb
+nkbgl
+nkgbl
+nkglb
+Case #2:
+bnzh
+bzhn
+bznh
+zbhn
+zbnh
+zhbn
+
+solve these errors
+
+*/
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    static List<String> result;
+
+    static void generate(String a, String b, int i, int j, StringBuilder curr) {
+
+        // If both strings are completely used
+        if (i == a.length() && j == b.length()) {
+            result.add(curr.toString());
+            return;
+        }
+
+        // Take character from first string
+        if (i < a.length()) {
+            curr.append(a.charAt(i));
+            generate(a, b, i + 1, j, curr);
+            curr.deleteCharAt(curr.length() - 1);
+        }
+
+        // Take character from second string
+        if (j < b.length()) {
+            curr.append(b.charAt(j));
+            generate(a, b, i, j + 1, curr);
+            curr.deleteCharAt(curr.length() - 1);
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+        int T = Integer.parseInt(br.readLine());
+
+        for (int tc = 1; tc <= T; tc++) {
+
+            String[] input = br.readLine().split(" ");
+            String A = input[0];
+            String B = input[1];
+
+            result = new ArrayList<>();
+
+            generate(A, B, 0, 0, new StringBuilder());
+
+            Collections.sort(result);
+
+            System.out.println("Case #" + tc + ":");
+
+            for (String s : result) {
+                System.out.println(s);
+            }
+        }
+    }
+}
